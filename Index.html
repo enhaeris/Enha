@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunki</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            text-align: center;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            padding: 60px 20px;
+            background: #111;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+        header h1 {
+            font-size: 6rem;
+            margin: 0;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px #fff;
+        }
+        section {
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+        .artist {
+            font-size: 3rem;
+            padding: 25px 50px;
+            border: 2px solid #f5f5f5;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-shadow: 0 0 5px #fff;
+        }
+        .artist:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        /* Lune violette avec phases et scintillement */
+        .moon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #a855f7, #4b0082);
+            border-radius: 50%;
+            box-shadow: 0 0 20px #a855f7, 0 0 40px #a855f7;
+            opacity: 0;
+            animation: appearMoon 2s forwards 1s, phaseMoon 5s infinite alternate, glowMoon 3s infinite alternate;
+        }
+        @keyframes appearMoon {
+            from { opacity: 0; transform: scale(0); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes phaseMoon {
+            0% { clip-path: circle(50% at 30% 30%); }
+            50% { clip-path: ellipse(50% 40% at 30% 30%); }
+            100% { clip-path: circle(50% at 30% 30%); }
+        }
+        @keyframes glowMoon {
+            0% { box-shadow: 0 0 20px #a855f7, 0 0 40px #a855f7; }
+            50% { box-shadow: 0 0 30px #c084fc, 0 0 60px #c084fc; }
+            100% { box-shadow: 0 0 20px #a855f7, 0 0 40px #a855f7; }
+        }
+        /* Petit Guido */
+        .guido {
+            position: fixed;
+            bottom: 25px;
+            right: 110px;
+            width: 40px;
+            height: 40px;
+            background: url('https://i.imgur.com/1Y6yk7D.png') no-repeat center/contain;
+            animation: appearGuido 2s forwards 1.5s;
+        }
+        @keyframes appearGuido {
+            from { opacity: 0; transform: scale(0); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sunki</h1>
+    </header>
+    <section>
+        <div class="artist">ENHYPEN</div>
+        <div class="artist">One Direction</div>
+    </section>
+
+    <!-- Lune -->
+    <div class="moon"></div>
+
+    <!-- Guido -->
+    <div class="guido"></div>
+</body>
+</html>
